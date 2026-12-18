@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+### Added
+
+- `PDF::Embedder#embed` takes `modified_at:`, a `Time`, for the modification date (`ModDate`) of the embedded XML. Default: the time of embedding
+
+### Fixed
+
+- `PDF::Embedder#embed` writes a real modification date (`ModDate`) for the embedded XML. Before, every PDF said `D:20130121081433+01'00'`
+
 ## [0.14.0] - 2026-12-17
 
 ### Added
