@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- UBL and CII writers write texts and attributes that hold a character XML does not allow. A vertical tab and a form feed, the line and page break of Word, are written as a line feed; every other such character is removed, e.g. a null byte. Before, the output was not well-formed, and a null byte raised `ArgumentError: string contains null byte`
+- UBL and CII writers name the element in the `ArgumentError` for a text that is no valid UTF-8, e.g. `Cannot write Note: its text is no valid UTF-8`. Before, the message was `invalid byte sequence in UTF-8`
+
 ## [0.14.0] - 2026-12-17
 
 ### Added
