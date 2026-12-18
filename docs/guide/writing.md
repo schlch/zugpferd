@@ -136,6 +136,20 @@ xml = Zugpferd::CII::Writer.new.write(document)
 File.write("output_cii.xml", xml)
 ```
 
+## Strict Amounts
+
+The models convert every amount, price, quantity and percentage to a `BigDecimal` when it is assigned, and raise `ArgumentError` for a value that is no number. A String must be a plain decimal such as `"10.50"` or `"1.0e-05"`; `"1_000"` and `"1,5"` are none. Any other object is taken by its `to_s`. Decimals are not rounded off.
+
+A Float is taken with its first 15 significant digits, the ones it is exact to, so `0.1 + 0.2` becomes `0.3`. A Float that needs more is rounded to them without an error: `99999999999999.99` becomes `100000000000000`. Pass such a number as a String or a `BigDecimal`, of which every digit is kept.
+
+EN 16931 allows at most two decimals for an amount (BR-DEC-01 to BR-DEC-28). With `strict: true` a writer raises `Zugpferd::InvalidValueError` for an amount with more, e.g. an unrounded `10.005`, instead of writing it:
+
+```ruby
+xml = Zugpferd::UBL::Writer.new(strict: true).write(document)
+```
+
+The error names the business term, e.g. `BT-131`. No business rule limits the decimals of prices, quantities and percentages, so they are not checked.
+
 ## Format Conversion
 
 Convert between UBL and CII by reading one format and writing the other:

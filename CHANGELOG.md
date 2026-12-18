@@ -2,14 +2,21 @@
 
 ## [Unreleased]
 
+### Added
+
+- `UBL::Writer.new(strict: true)` and `CII::Writer.new(strict: true)` raise `Zugpferd::InvalidValueError` for an amount with more than two decimals (BR-DEC-01 to BR-DEC-28). Off by default
+
 ### Changed
 
 - UBL and CII writers write a Float such as `19.0` as `19`, as they write a `BigDecimal`. Before, they wrote `19.0`
 - UBL and CII writers raise `ArgumentError` for NaN and infinity, for a Float and a `BigDecimal` alike. Before, they wrote `NaN` or `Infinity`
+- The models convert every amount, price, quantity and percentage to a `BigDecimal` when it is assigned, also through a writer and for the optional ones, and raise `ArgumentError` for a value that is no decimal. Before, only the constructor converted, and only the mandatory ones
+- A String that `Kernel#BigDecimal` reads loosely is no decimal any more: `"1_000"`, `"1d2"`. Digits with a point and an exponent are, e.g. `"1.0e-05"`
+- A Float is converted with the 15 significant digits it is exact to: `0.1 + 0.2` is `0.3`, before `0.30000000000000004`. A Float that needs more is rounded to them
 
 ### Fixed
 
-- UBL and CII writers no longer write a number in scientific notation such as `1.0e-05`, which is no `xsd:decimal`. A Float is written with the 15 significant digits it is exact to
+- UBL and CII writers no longer write a number in scientific notation such as `1.0e-05`, which is no `xsd:decimal`
 
 ## [0.14.0] - 2026-12-17
 
