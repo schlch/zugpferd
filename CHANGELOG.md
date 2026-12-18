@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- `PDF::Embedder#embed` takes `verify: true`. It then reads the XML back out of the output PDF and raises `PDF::Embedder::NotEmbedded`, an `EmbedError`, if the PDF holds no invoice XML or another one. Needs the `pdf-reader` gem
+
 ## [0.14.0] - 2026-12-17
 
 ### Added
