@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+### Changed
+
+**Breaking:** payment terms (BT-20) are `BillingDocument#payment_terms`. `PaymentInstructions#note` is removed. Before, the terms were the note of the payment instructions (BG-16), though BT-20 belongs to the invoice, as the due date (BT-9) does. Replace `payment_instructions.note` with `payment_terms` on the document
+
+### Fixed
+
+- UBL and CII readers and writers read and write the payment terms (BT-20) of an invoice without payment instructions (BG-16). Before, the readers lost them and the writers had no place for them
+
 ## [0.14.0] - 2026-12-17
 
 ### Added
